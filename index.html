@@ -152,7 +152,7 @@ function renderJourney(){
  Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>{journey[key]=el.value;if(id==='j-category'){journey.option='';renderJourney();}});if(el&&el.tagName==='INPUT'||el&&el.tagName==='TEXTAREA')el.addEventListener('input',()=>journey[key]=el.value);});
  const consent=document.getElementById('j-consent');if(consent)consent.addEventListener('change',()=>journey.consent=consent.checked);
  const back=document.getElementById('journey-back');if(back)back.addEventListener('click',()=>{journey.step--;renderJourney()});
- document.getElementById('journey-next').addEventListener('click',()=>{
+ document.getElementById('journey-next').addEventListener('click',async()=>{
   if(journey.step===1&&!journey.category){alert('Please select a financial service.');return;}
   if(journey.step===1&&!journey.option){alert('Please select a plan or option.');return;}
   if(journey.step===2){if(!journey.name.trim()||!journey.email.trim()||!journey.phone.trim()){alert('Please enter your name, email and phone.');return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(journey.email)){alert('Please enter a valid email address.');return;}if(!/^[0-9+\s-]{8,16}$/.test(journey.phone)){alert('Please enter a valid phone number.');return;}}
